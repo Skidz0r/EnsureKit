@@ -14,13 +14,13 @@
   ],
   "license": "MIT",
   "author": "Rui Jorge (https://github.com/Skidz0r)",
-  "homepage": "https://github.com/Skidz0r/ensurekit#readme",
+  "homepage": "https://github.com/Skidz0r/EnsureKit#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Skidz0r/ensurekit.git"
+    "url": "git+https://github.com/Skidz0r/EnsureKit.git"
   },
   "bugs": {
-    "url": "https://github.com/Skidz0r/ensurekit/issues"
+    "url": "https://github.com/Skidz0r/EnsureKit/issues"
   },
   "type": "module",
   "sideEffects": false,
