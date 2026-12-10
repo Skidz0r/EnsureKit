@@ -1,4 +1,13 @@
+<p align="center">
+  <img src="https://raw.githubusercontent.com/Skidz0r/EnsureKit/main/assets/logo.png" width="120" height="120" alt="EnsureKit logo" />
+</p>
+
 # EnsureKit
+
+[![npm version](https://img.shields.io/npm/v/ensurekit)](https://www.npmjs.com/package/ensurekit)
+[![npm downloads](https://img.shields.io/npm/dm/ensurekit)](https://www.npmjs.com/package/ensurekit)
+[![CI](https://github.com/Skidz0r/EnsureKit/actions/workflows/ci.yml/badge.svg)](https://github.com/Skidz0r/EnsureKit/actions/workflows/ci.yml)
+[![license](https://img.shields.io/npm/l/ensurekit)](./LICENSE)
 
 **Less boilerplate. More intent.**
 
