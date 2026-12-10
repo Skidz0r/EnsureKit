@@ -1,0 +1,59 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Verify (Node ${{ matrix.node-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node-version: [18, 20, 22]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Check formatting
+        run: npm run format:check
+
+      - name: Run ESLint
+        run: npm run lint
+
+      - name: Run TypeScript typecheck
+        run: npm run typecheck
+
+      - name: Run type-level tests
+        run: npm run test:types
+
+      - name: Run unit tests with coverage
+        run: npm run test:coverage
+
+      - name: Build package
+        run: npm run build
+
+      - name: Verify ESM and CommonJS package imports
+        run: |
+          node -e 'import("ensurekit").then(m => { if (m.ensure.string("ok") !== "ok") process.exit(1); })'
+          node -e 'import("ensurekit/ensure").then(m => { if (m.ensure.number(1) !== 1) process.exit(1); })'
+          node -e 'import("ensurekit/is").then(m => { if (!m.is.email("a@b.com")) process.exit(1); })'
+          node -e 'const { ensure, is, assert, EnsureKitError } = require("ensurekit"); if (ensure.string("ok") !== "ok" || !is.plainObject({}) || typeof assert.defined !== "function" || typeof EnsureKitError !== "function") process.exit(1);'
+
+      - name: Verify npm pack contents
+        run: npm pack --dry-run

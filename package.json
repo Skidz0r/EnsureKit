@@ -1,0 +1,116 @@
+{
+  "name": "ensurekit",
+  "version": "0.1.0",
+  "description": "Less boilerplate. More intent. A lightweight TypeScript-first utility library for cleaner, more readable validation, type guards, and assertions.",
+  "keywords": [
+    "typescript",
+    "validation",
+    "type-guard",
+    "assert",
+    "ensure",
+    "runtime-validation",
+    "utilities",
+    "zero-dependencies"
+  ],
+  "license": "MIT",
+  "author": "Rui Jorge (https://github.com/Skidz0r)",
+  "homepage": "https://github.com/Skidz0r/ensurekit#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Skidz0r/ensurekit.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Skidz0r/ensurekit/issues"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "engines": {
+    "node": ">=18.12.0"
+  },
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./ensure": {
+      "import": {
+        "types": "./dist/ensure/index.d.ts",
+        "default": "./dist/ensure/index.js"
+      },
+      "require": {
+        "types": "./dist/ensure/index.d.cts",
+        "default": "./dist/ensure/index.cjs"
+      }
+    },
+    "./is": {
+      "import": {
+        "types": "./dist/is/index.d.ts",
+        "default": "./dist/is/index.js"
+      },
+      "require": {
+        "types": "./dist/is/index.d.cts",
+        "default": "./dist/is/index.cjs"
+      }
+    },
+    "./assert": {
+      "import": {
+        "types": "./dist/assert/index.d.ts",
+        "default": "./dist/assert/index.js"
+      },
+      "require": {
+        "types": "./dist/assert/index.d.cts",
+        "default": "./dist/assert/index.cjs"
+      }
+    },
+    "./errors": {
+      "import": {
+        "types": "./dist/errors/index.d.ts",
+        "default": "./dist/errors/index.js"
+      },
+      "require": {
+        "types": "./dist/errors/index.d.cts",
+        "default": "./dist/errors/index.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "test:types": "vitest run --typecheck.only",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "check": "npm run format:check && npm run lint && npm run typecheck && npm run test:types && npm run test:coverage",
+    "prepublishOnly": "npm run check && npm run build"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.22.0",
+    "@vitest/coverage-v8": "^3.0.9",
+    "eslint": "^9.22.0",
+    "eslint-config-prettier": "^10.1.1",
+    "prettier": "^3.5.3",
+    "tsup": "^8.4.0",
+    "typescript": "^5.8.2",
+    "typescript-eslint": "^8.27.0",
+    "vitest": "^3.0.9"
+  }
+}
