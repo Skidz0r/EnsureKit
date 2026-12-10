@@ -1,6 +1,6 @@
 {
   "name": "ensurekit",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Less boilerplate. More intent. A lightweight TypeScript-first utility library for cleaner, more readable validation, type guards, and assertions.",
   "keywords": [
     "typescript",
